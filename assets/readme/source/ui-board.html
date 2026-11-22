@@ -1,45 +1,29 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    width: 1200px; height: 530px; background: #F8F8F8;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    color: #17191C; position: relative; overflow: hidden;
-  }
-  .frame { position: absolute; inset: 0; border: 1.5px solid #E0E0E0; border-radius: 14px; }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  .head { position: absolute; top: 32px; left: 96px; right: 96px; }
-  .head .l { font-size: 16px; font-weight: 600; letter-spacing: 2px; color: #6B7076; }
-  .row { position: absolute; top: 32px; left: 96px; display: flex; gap: 148px; }
-  figure { width: 430px; }
-  .screen { width: 430px; height: 390px; border: 1px solid #E0E0E0; border-radius: 12px; overflow: hidden; background: #fff; }
-  .screen img { display: block; width: 430px; height: 390px; }
-  figcaption { padding-top: 22px; }
-  .cap-t { font-size: 21px; font-weight: 650; color: #17191C; }
-  .cap-t .idx { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; color: #6B7076; margin-right: 12px; }
-  .cap-d { margin-top: 9px; font-size: 17px; color: #6B7076; }
-</style>
-</head>
-<body>
-  <div class="frame"></div>
-  <div class="row">
-    <figure>
-      <div class="screen"><img src="ui-consult.png" alt=""></div>
-      <figcaption>
-        <div class="cap-t"><span class="idx">01–02</span>会话里的建议到院卡片</div>
-        <div class="cap-d">医生推送 · 一键去预约挂号</div>
-      </figcaption>
-    </figure>
-    <figure>
-      <div class="screen"><img src="ui-slots.png" alt=""></div>
-      <figcaption>
-        <div class="cap-t"><span class="idx">03</span>近期号源与余量</div>
-        <div class="cap-d">余 16 / 20 · 分时段锁号</div>
-      </figcaption>
-    </figure>
-  </div>
-</body>
-</html>
+:root{--bg:#F7F7F7;--card:#FFFFFF;--line:#DDDDDD;--ink:#222222;--sub:#6A6A6A;
+--sans:"MiSans","Noto Sans SC","PingFang SC",-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+.board{width:1200px;height:560px;background:var(--bg);border:1px solid var(--line);border-radius:16px;
+ padding:24px;display:flex;gap:24px;overflow:hidden;font-family:var(--sans);color:var(--ink)}
+.panel{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+ overflow:hidden;display:flex;flex-direction:column}
+.cap{height:64px;flex:none;padding:12px 20px 0}
+.cap b{display:block;font-size:20px;line-height:1.35;font-weight:600}
+.cap small{display:block;font-size:18px;line-height:1.35;color:var(--sub)}
+.shot{flex:1;min-height:0;position:relative;overflow:hidden;border-top:1px solid var(--line);background:var(--card)}
+.left img{position:absolute;left:0;bottom:0;width:100%}
+.right{display:flex;justify-content:center}
+.right img{height:100%;width:auto}
+</style></head>
+<body><main class="board">
+ <section class="panel">
+  <div class="cap"><b>01 图文问诊推卡</b><small>WebSocket 已读回执 · 「建议到院就诊」引导卡片</small></div>
+  <div class="shot left"><img src="10-client-consultroom.png" alt="问诊室：已读回执与建议到院就诊引导卡片"></div>
+ </section>
+ <section class="panel">
+  <div class="cap"><b>02 分时段选号锁号</b><small>医生排班选号 · 「提交挂号」栏</small></div>
+  <div class="shot right"><img src="06-client-booking.png" alt="挂号页：医生信息、分时段选号与提交挂号"></div>
+ </section>
+</main></body></html>

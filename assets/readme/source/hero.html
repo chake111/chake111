@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#F7F7F7;
+  --surface:#FFFFFF;
+  --line:#DCDCE2;
+  --cell-border:#C6C6CE;
+  --ink:#16161A;
+  --ink2:#2E2E36;
+  --sub:#52525B;
+  --muted:#9898A4;
+  --accent:#D92549;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  --mono:"Cascadia Mono","Consolas","Noto Sans SC",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{background:transparent}
+.card{
+  width:1200px;height:420px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:40px 56px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 295px;
+  column-gap:64px;
+  font-family:var(--sans);
+  color:var(--ink);
+}
+.left{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-width:0;
+}
+.eyebrow{
+  font-size:19px;
+  line-height:1.25;
+  font-weight:500;
+  color:var(--sub);
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.eyebrow .sep{color:var(--muted);margin:0 7px}
+
+.metrics{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  width:100%;
+  margin-top:-2px;
+}
+.stat{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.num{
+  font-family:var(--sans);
+  font-size:136px;
+  line-height:.88;
+  font-weight:800;
+  letter-spacing:-.035em;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.stat.win .num{color:var(--accent)}
+.lbl{
+  margin-top:14px;
+  font-size:20px;
+  line-height:1.25;
+  font-weight:500;
+  color:var(--sub);
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.stat.win .lbl{color:var(--accent);font-weight:600}
+.stat.zero .lbl{color:var(--ink);font-weight:600}
+.arrow-wrap{
+  height:120px;
+  display:flex;
+  align-items:center;
+  flex:none;
+}
+.arrow-svg{
+  width:60px;height:22px;
+  stroke:var(--muted);
+  stroke-width:2.2;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  display:block;
+}
+.chk{
+  width:18px;height:18px;
+  flex:none;
+  stroke:var(--ink);
+  stroke-width:2.4;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.foot{
+  border-top:1px solid var(--line);
+  padding-top:18px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.identity{
+  display:flex;
+  align-items:baseline;
+  gap:18px;
+  white-space:nowrap;
+}
+h1{
+  font-family:var(--serif);
+  font-size:42px;
+  line-height:1.08;
+  font-weight:800;
+  letter-spacing:.02em;
+  color:var(--ink);
+}
+.role{
+  font-size:22px;
+  line-height:1.2;
+  font-weight:600;
+  color:var(--ink2);
+}
+.handle{
+  font-family:var(--mono);
+  font-size:19px;
+  line-height:1.2;
+  font-weight:500;
+  color:var(--sub);
+  margin-left:auto;
+}
+.stack{
+  font-family:var(--mono);
+  font-size:18.5px;
+  line-height:1.3;
+  font-weight:500;
+  color:var(--sub);
+  white-space:nowrap;
+}
+.stack .sep{color:var(--muted);margin:0 5px}
+
+.right{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+}
+.grid-group{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:stretch;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(10,25px);
+  gap:5px;
+  width:295px;
+  height:295px;
+}
+.grid i{
+  display:block;
+  width:25px;height:25px;
+  border-radius:5px;
+  background:var(--surface);
+  border:1.5px solid var(--cell-border);
+}
+.grid i.w{
+  background:var(--accent);
+  border-color:var(--accent);
+}
+.legend{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:18.5px;
+  line-height:1.25;
+  color:var(--sub);
+  white-space:nowrap;
+}
+.leg{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.leg b{
+  font-family:var(--sans);
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  margin-right:1px;
+}
+.leg.win b{color:var(--accent)}
+.sw{
+  width:13px;height:13px;
+  border-radius:3px;
+  flex:none;
+  display:inline-block;
+  margin-right:1px;
+}
+.sw.win{background:var(--accent)}
+.sw.rej{background:var(--surface);border:1.5px solid var(--cell-border)}
+.sw-svg{width:13px;height:13px;flex:none;display:block;margin-right:1px}
+
+@media (max-width:600px){
+  .card{
+    width:390px;height:390px;
+    border-radius:14px;
+    padding:22px 24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:0;
+  }
+  .left{display:contents}
+  .right{display:contents}
+  .eyebrow{
+    order:1;
+    font-size:16px;
+  }
+  .eyebrow .sep{margin:0 5px}
+  .metrics{
+    order:2;
+    max-width:none;
+    margin-top:0;
+    justify-content:space-between;
+    align-items:flex-start;
+  }
+  .num{font-size:62px;line-height:.9}
+  .arrow-wrap{height:56px}
+  .arrow-svg{width:28px;height:16px;stroke-width:2.4}
+  .lbl{margin-top:7px;font-size:16px;gap:4px}
+  .chk{width:15px;height:15px}
+  .grid-group{
+    order:3;
+    height:auto;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:10px;
+  }
+  .grid{
+    width:100%;
+    height:auto;
+    grid-template-columns:repeat(20,1fr);
+    gap:4px;
+  }
+  .grid i{
+    width:100%;
+    height:auto;
+    aspect-ratio:1/1;
+    border-radius:3px;
+    border-width:1.25px;
+  }
+  .legend{
+    font-size:16px;
+  }
+  .sw,.sw-svg{width:12px;height:12px}
+  .foot{
+    order:4;
+    padding-top:14px;
+    gap:7px;
+  }
+  .identity{gap:10px}
+  h1{font-size:28px}
+  .role{font-size:16.5px}
+  .handle{font-size:15.5px}
+  .stack{
+    font-family:var(--sans);
+    font-size:15.5px;
+    font-weight:500;
+  }
+  .stack .sep{margin:0 4px}
+  .hm{display:none}
+}
+</style></head>
+<body><main class="card">
+  <section class="left">
+    <p class="eyebrow">代表作并发实测<span class="sep">·</span>InnoDB 行锁防超卖</p>
+    <div class="metrics" aria-label="100 并发线程抢 20 号源，超卖 0">
+      <div class="stat">
+        <span class="num">100</span>
+        <span class="lbl">并发线程</span>
+      </div>
+      <span class="arrow-wrap" aria-hidden="true"><svg class="arrow-svg" viewBox="0 0 60 22"><line x1="2" y1="11" x2="56" y2="11"/><polyline points="48,4 56,11 48,18"/></svg></span>
+      <div class="stat win">
+        <span class="num">20</span>
+        <span class="lbl">抢到号源</span>
+      </div>
+      <span class="arrow-wrap" aria-hidden="true"><svg class="arrow-svg" viewBox="0 0 60 22"><line x1="2" y1="11" x2="56" y2="11"/><polyline points="48,4 56,11 48,18"/></svg></span>
+      <div class="stat zero">
+        <span class="num">0</span>
+        <span class="lbl">超卖<svg class="chk" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5L7.3 13.3L14.5 5.2"/></svg></span>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="identity">
+        <h1>冯键怀</h1>
+        <p class="role">Java 后端 / 全栈<span class="hm">工程师</span></p>
+        <span class="handle">@chake111</span>
+      </div>
+      <p class="stack">Spring Boot 3<span class="sep">·</span>MySQL 8<span class="hm"><span class="sep">·</span>Redis</span><span class="sep">·</span>Vue 3<span class="hm"><span class="sep">·</span>Testcontainers</span><span class="sep">·</span>k6<span class="sep">·</span>CI</p>
+    </footer>
+  </section>
+  <aside class="right" aria-label="100 线程抢 20 号源结果点阵：20 抢到，80 拒绝，0 超卖">
+    <div class="grid-group">
+      <div class="grid" id="g"></div>
+      <div class="legend">
+        <span class="leg win"><i class="sw win"></i><b>20</b><span>抢到</span></span>
+        <span class="leg"><i class="sw rej"></i><b>80</b><span>拒绝</span></span>
+        <span class="leg"><svg class="sw-svg" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2.5" fill="#FFFFFF" stroke="#52525B" stroke-width="1.5"/><line x1="2.5" y1="11.5" x2="11.5" y2="2.5" stroke="#52525B" stroke-width="1.5"/></svg><b>0</b><span>超卖</span></span>
+      </div>
+    </div>
+  </aside>
+</main>
+<script>
+// 100 concurrent threads competing for 20 slots: exact 20 deterministic, organically scattered winners
+const WINNERS = new Set([1,7,14,19,20,26,33,35,38,42,47,50,56,64,68,71,79,83,92,95]);
+const g = document.getElementById('g');
+for (let i = 0; i < 100; i++) {
+  const c = document.createElement('i');
+  if (WINNERS.has(i)) c.className = 'w';
+  g.appendChild(c);
+}
+</script></body></html>
