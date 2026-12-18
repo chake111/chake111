@@ -10,7 +10,6 @@ OUT = SRC.parent
 JOBS = [
     ("hero.html", 1200, 420, "hero.webp", 16, 120),
     ("hero.html", 390, 390, "hero-mobile.webp", 14, 70),
-    ("ui-board.html", 1200, 560, "ui-board.webp", 16, 180),
 ]
 
 
